@@ -1,0 +1,280 @@
+﻿Issue ID,Parent,Issue Type,Summary,Description,Status,Priority,Labels,Story Points,Original Estimate
+100,,Epic,Core platform,Oyna 2.0 planned work package. See revised Charter and TSIS 6–7.,To Do,Medium,sprint-1,,
+200,,Epic,Facilities and discovery,Oyna 2.0 planned work package. See revised Charter and TSIS 6–7.,To Do,Medium,sprint-2,,
+300,,Epic,Booking engine,Oyna 2.0 planned work package. See revised Charter and TSIS 6–7.,To Do,Medium,sprint-3,,
+400,,Epic,Open matches and mock payments,Oyna 2.0 planned work package. See revised Charter and TSIS 6–7.,To Do,Medium,sprint-4,,
+500,,Epic,Community and marketplace expansion,Oyna 2.0 planned work package. See revised Charter and TSIS 6–7.,To Do,Medium,release-2,,
+600,,Epic,Business tools and engagement,Oyna 2.0 planned work package. See revised Charter and TSIS 6–7.,To Do,Medium,release-2,,
+1001,100,Story,"US-01 — Register, login and roles","As a player, I want to register and sign in with role-aware access, so that I can use my account safely.
+Scope: Existing Must; planned 5 SP, pending team vote. Objectives: O1–O4.
+Dependencies: None.
+Acceptance checks (planned):
+A01: Given no normalized email; When register PLAYER, then login; Then one user; authenticated session
+A02: Given same email exists; When register case variant; Then 409, one user
+A03: Given no admin grant; When register ADMIN; Then 400, no admin
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-1,5,
+10101,1001,Sub-task,"US-01 | Define roles, auth endpoints and permission matrix","Owner: Kazybek Abylaikhan (PM).
+Confirm scope and review criteria.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,7h
+10102,1001,Sub-task,US-01 | Design auth screens and role-specific flows,"Owner: Kylyshbekov Madiyar (UX).
+Registration/login, error states, role-specific flow.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,7h
+10103,1001,Sub-task,US-01 | Implement Django accounts and sessions,"Owner: Serik Ersultan (BE).
+Account model, register/login/logout, session and permission tests.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,8h
+10104,1001,Sub-task,US-01 | Build responsive auth and API client,"Owner: Nurgali Rinat (FE).
+Forms, session and unauthorized handling.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,8h
+10105,1001,Sub-task,US-01 | Test account access and validation,"Owner: Duisenali Temirlan (QA).
+Duplicate email, invalid input, role escalation, valid login and logout.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,7h
+1002,100,Story,US-02 — Browse facility catalog,"As a player, I want to browse visible sports facilities, so that I can find suitable venues.
+Scope: Existing Must; planned 3 SP, pending team vote. Objectives: O1.
+Dependencies: Schema and seed data.
+Acceptance checks (planned):
+A04: Given 20 verified active sample venues, one hidden; When list; Then exactly 20, hidden omitted
+A05: Given no visible records; When list; Then empty list, no hidden data
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-1,3,
+10201,1002,Sub-task,US-02 | Confirm catalog and sample data policy,"Owner: Kazybek Abylaikhan (PM).
+Facility attributes, catalog acceptance and Jira tasks.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,8h
+10202,1002,Sub-task,US-02 | Design catalog and prepare sample records,"Owner: Kylyshbekov Madiyar (UX).
+Cards, empty state, labeled sample records and images.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,8h
+10203,1002,Sub-task,"US-02 | Implement catalog schema, seed and API","Owner: Serik Ersultan (BE).
+Facility schema, seed, catalog endpoint and Docker deployment skeleton.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,6h
+10204,1002,Sub-task,US-02 | Integrate catalog and deployment,"Owner: Nurgali Rinat (FE).
+Render catalog from API, loading/empty/error, integrate deployment.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,6h
+10205,1002,Sub-task,US-02 | Verify catalog and vertical slice,"Owner: Duisenali Temirlan (QA).
+Public catalog, hidden venues and smoke test.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-1,,7h
+1004,200,Story,US-04 — View facility details,"As a player, I want to view accurate venue details, so that I can choose a suitable field.
+Scope: Existing Must; planned 3 SP, pending team vote. Objectives: O1.
+Dependencies: US-02.
+Acceptance checks (planned):
+A08: Given visible venue with fields/photos; When detail; Then correct stored venue
+A09: Given inactive or unverified; When detail; Then 404
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-2,3,
+10401,1004,Sub-task,US-04 | Design venue detail and fallback states,"Owner: Kylyshbekov Madiyar (UX).
+Responsive detail, photos, price and missing record.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10402,1004,Sub-task,US-04 | Implement facility detail API,"Owner: Serik Ersultan (BE).
+Visible records only; A08–A09.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10403,1004,Sub-task,US-04 | Connect detail page to catalog,"Owner: Nurgali Rinat (FE).
+Render stored fields, photos and 404.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10404,1004,Sub-task,US-04 | Test venue visibility and accuracy,"Owner: Duisenali Temirlan (QA).
+A08–A09.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+1003,200,Story,US-03 — Search and filter venues,"As a player, I want to filter facilities by city, sport, price and text, so that I can find a suitable venue quickly.
+Scope: Existing Must; planned 3 SP, pending team vote. Objectives: O1.
+Dependencies: US-02.
+Acceptance checks (planned):
+A06: Given 8k, 12k prices; When filter max 10k and Almaty football; Then only 8k
+A07: Given 10k, 10001 prices; When max 10k; Then inclusive 10k only
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-2,3,
+10301,1003,Sub-task,US-03 | Design filter bar and empty results,"Owner: Kylyshbekov Madiyar (UX).
+Responsive filters and clear/reset states.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10302,1003,Sub-task,US-03 | Implement catalog search and filters,"Owner: Serik Ersultan (BE).
+Inclusive max price, city/sport/text, stable pagination.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10303,1003,Sub-task,US-03 | Connect filters to API,"Owner: Nurgali Rinat (FE).
+Reset, loading, empty and failure states.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10304,1003,Sub-task,US-03 | Test filter combinations,"Owner: Duisenali Temirlan (QA).
+A06–A07 and empty results.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+1009,200,Story,US-09 — Owner slot management,"As a facility owner, I want to manage my availability and manual blocks, so that players see trustworthy schedules.
+Scope: Proposed Must; planned 5 SP, pending team vote. Objectives: O1.
+Dependencies: US-01, US-02; admin verification.
+Acceptance checks (planned):
+A26: Given approved owner own free slot; When manual block; Then block active; availability false
+A27: Given owner pending and unverified facility; When publish slot; Then denied; after approved can publish
+A28: Given foreign-owned slot; When update; Then denied; unchanged
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-2,5,
+10901,1009,Sub-task,US-09 | Confirm verification and owner policy,"Owner: Kazybek Abylaikhan (PM).
+Owner approval, edits, manual blocks and authorized users.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10902,1009,Sub-task,US-09 | Design owner and admin screens,"Owner: Kylyshbekov Madiyar (UX).
+Owner calendar/forms and verification queue.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10903,1009,Sub-task,US-09 | Implement owner/admin APIs,"Owner: Serik Ersultan (BE).
+Ownership, draft/approval rules, slots and exclusive blocks.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10904,1009,Sub-task,US-09 | Integrate owner calendar and admin approvals,"Owner: Nurgali Rinat (FE).
+Server-controlled roles, validation and conflict errors.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10905,1009,Sub-task,US-09 | Verify owner permissions and schedule updates,"Owner: Duisenali Temirlan (QA).
+A26–A28; foreign edits, pending owner and block race.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+1005,200,Story,US-05 — View availability,"As a player, I want to see current free and occupied slots, so that I can choose a valid time.
+Scope: Existing Must; planned 3 SP, pending team vote. Objectives: O1.
+Dependencies: US-02, US-09.
+Acceptance checks (planned):
+A10: Given free slot A, confirmed B; When calendar; Then A bookable, B not
+A11: Given owner block A, match hold B; When calendar; Then neither bookable
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-2,3,
+10501,1005,Sub-task,US-05 | Design availability calendar,"Owner: Kylyshbekov Madiyar (UX).
+Date selector and explicit slot status.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10502,1005,Sub-task,US-05 | Implement read-only availability endpoint,"Owner: Serik Ersultan (BE).
+Published future intervals, all active claim types.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10503,1005,Sub-task,US-05 | Render availability and time zones,"Owner: Nurgali Rinat (FE).
+Show Almaty times, non-bookable states and refresh.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+10504,1005,Sub-task,US-05 | Test availability transitions,"Owner: Duisenali Temirlan (QA).
+A10–A11; stale availability and privacy.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-2,,
+1006,300,Story,US-06 — Private reservation and cancellation,"As a player, I want to reserve or cancel an eligible time, so that I can organize a private game.
+Scope: Existing Must; planned 5 SP, pending team vote. Objectives: O2.
+Dependencies: US-01, US-05.
+Acceptance checks (planned):
+A12: Given free future slot; When reserve; Then one confirmed booking/claim
+A13: Given slot ended or started; When reserve; Then rejected; no new claim
+A14: Given active block/hold; When reserve; Then conflict; original unchanged
+A15: Given own booking start >=2h; When cancel; Then cancelled, claim released; refund if applicable
+A16: Given start <2h; When cancel; Then rejected; unchanged
+A17: Given other player's booking; When cancel; Then denied; unchanged
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-3,5,
+10601,1006,Sub-task,US-06 | Design checkout and cancellation,"Owner: Kylyshbekov Madiyar (UX).
+Price summary, cutoff and error states.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-3,,
+10602,1006,Sub-task,US-06 | Implement reservation and cancellation services,"Owner: Serik Ersultan (BE).
+Atomic transaction, server price, history and 2h cutoff.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-3,,
+10603,1006,Sub-task,US-06 | Connect checkout and cancellation,"Owner: Nurgali Rinat (FE).
+Idempotency keys, conflicts, refresh and confirmation.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-3,,
+10604,1006,Sub-task,US-06 | Test private booking lifecycle,"Owner: Duisenali Temirlan (QA).
+A12–A17; exactly 2h boundary, price changes.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-3,,
+1007,300,Story,US-07 — Prevent conflicting reservations,"As a player, I want to have reservation conflicts rejected atomically, so that my reservation is reliable.
+Scope: Existing Must; planned 3 SP, pending team vote. Objectives: O2.
+Dependencies: US-06; deliver together.
+Acceptance checks (planned):
+A18: Given free slot, two connections; When simultaneous reservation; Then one 201, one 409; single active claim
+A19: Given 18:00–19:00 confirmed; When request 18:30–19:30; Then rejected; no overlap
+A20: Given 18:00–19:00 confirmed; When request 19:00–20:00; Then accepted
+A21: Given key already created B1; When repeat same request; Then original B1 only
+A22: Given old cancelled booking, no claim; When reserve former time; Then new booking; old history retained
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-3,3,
+10701,1007,Sub-task,US-07 | Implement PostgreSQL exclusion constraint,"Owner: Serik Ersultan (BE).
+SlotClaims, half-open ranges, lock order, migration and 409 mapping.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,High,sprint-3,,
+10702,1007,Sub-task,US-07 | Handle conflict and retry states,"Owner: Nurgali Rinat (FE).
+Refresh stale slot, show actionable conflict, preserve input.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,High,sprint-3,,
+10703,1007,Sub-task,US-07 | Run ten PostgreSQL concurrency trials,"Owner: Duisenali Temirlan (QA).
+A18–A22; distinct DB connections; one claim per trial; record actual results.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,High,sprint-3,,
+1008,300,Story,US-08 — My Bookings,"As a player, I want to see my booking history, so that I can manage my own reservations.
+Scope: Existing Must; planned 3 SP, pending team vote. Objectives: O2.
+Dependencies: US-01, US-06.
+Acceptance checks (planned):
+A23: Given two players' bookings; When request own history; Then only own records
+A24: Given own cancelled and confirmed; When request own history; Then both correct statuses
+A25: Given other user's booking id; When direct detail; Then 404, no private data
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-3,3,
+10801,1008,Sub-task,US-08 | Design booking history and status states,"Owner: Kylyshbekov Madiyar (UX).
+Active/cancelled history and empty state.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-3,,
+10802,1008,Sub-task,US-08 | Implement private booking queries,"Owner: Serik Ersultan (BE).
+Actor-scoped list and detail, group eligibility when available.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-3,,
+10803,1008,Sub-task,US-08 | Integrate My Bookings,"Owner: Nurgali Rinat (FE).
+Status labels, detail and eligible cancel action.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-3,,
+10804,1008,Sub-task,US-08 | Test booking history isolation,"Owner: Duisenali Temirlan (QA).
+A23–A25; no cross-account disclosure.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-3,,
+1010,400,Story,US-10 — Publish open match,"As a approved owner, I want to publish an open match with a valid cutoff, so that I can fill an available hour.
+Scope: Proposed Must; planned 5 SP, pending team vote. Objectives: O3.
+Dependencies: US-09, US-07.
+Acceptance checks (planned):
+A29: Given free slot with future valid cutoff; When publish match; Then one OPEN match and active hold
+A30: Given confirmed claim; When publish match; Then rejected; no extra hold
+A31: Given cutoff after start; When publish; Then 400, no hold
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-4,5,
+11001,1010,Sub-task,US-10 | Design publish-match form,"Owner: Kylyshbekov Madiyar (UX).
+Price, capacity, cutoff and error states.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-4,,
+11002,1010,Sub-task,US-10 | Implement open match publication and hold,"Owner: Serik Ersultan (BE).
+Exclusive claim, cutoff validation, approved owner, no duplicate holds.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-4,,
+11003,1010,Sub-task,US-10 | Integrate owner publish and public match listing,"Owner: Nurgali Rinat (FE).
+Show availability and match state.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-4,,
+11004,1010,Sub-task,US-10 | Test publication and competing claim,"Owner: Duisenali Temirlan (QA).
+A29–A31 and publication vs private race.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-4,,
+1011,400,Story,US-11 — Join open match,"As a player, I want to join an open match with an available place, so that I can play without a full team.
+Scope: Proposed Must; planned 5 SP, pending team vote. Objectives: O3.
+Dependencies: US-10, US-01.
+Acceptance checks (planned):
+A32: Given 8/10 active, open; When join; Then one pending participation/intent, count 9
+A33: Given already active; When join again; Then same participation, unchanged count
+A34: Given one spot left, two players; When concurrent join; Then one succeeds, capacity <=10
+A35: Given terminal or cutoff reached; When join; Then rejected
+A36: Given pending intent fails; When simulate failure; Then released spot
+A37: Given paid participation, before cutoff; When leave; Then released, refund once
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-4,5,
+11101,1011,Sub-task,US-11 | Design match details and join/leave flows,"Owner: Kylyshbekov Madiyar (UX).
+Player counts, remaining places, pending and paid states.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-4,,
+11102,1011,Sub-task,US-11 | Implement unique participation and capacity,"Owner: Serik Ersultan (BE).
+Atomic join/leave, pending intent, cutoff, failure releases spot.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-4,,
+11103,1011,Sub-task,US-11 | Integrate match participation,"Owner: Nurgali Rinat (FE).
+Server counts, test payment flow and leave action.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-4,,
+11104,1011,Sub-task,US-11 | Test join and leave boundaries,"Owner: Duisenali Temirlan (QA).
+A32–A37; simultaneous last-place requests.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,Medium,sprint-4,,
+1012,400,Story,US-12 — Confirm or expire match and mock payments,"As a owner, I want to confirm a fully paid match or expire an incomplete one, so that a field is not held indefinitely.
+Scope: Proposed Must; planned 5 SP, pending team vote. Objectives: O3–O4.
+Dependencies: US-10, US-11, US-07.
+Acceptance checks (planned):
+A38: Given 10 paid, valid hold, before cutoff; When settle; Then confirmed, exactly one booking; same claim
+A39: Given 9 paid, before cutoff; When evaluate; Then still OPEN
+A40: Given 8 paid, cutoff reached; When expire; Then EXPIRED, claim released, mock refunds once
+A41: Given event already processed; When repeat event; Then no extra ledger event
+A42: Given hold invalid/conflicting; When settle; Then no duplicate; review flag, refund at expiry
+A43: Given confirmed with booking; When retry settlement; Then same booking
+Done: reviewed PR, integrated UI/API, passing GWT, recorded QA evidence, review demo.",To Do,High,sprint-4,5,
+11201,1012,Sub-task,US-12 | Confirm settlement and expiry rules,"Owner: Kazybek Abylaikhan (PM).
+Fixed 10 paid players, cutoff, mock refunds and no real charges.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,High,sprint-4,,
+11202,1012,Sub-task,US-12 | Implement mock payment and settlement,"Owner: Serik Ersultan (BE).
+Idempotent events, expiry vs payment, one group booking and release on expiry.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,High,sprint-4,,
+11203,1012,Sub-task,US-12 | Integrate mock checkout and match states,"Owner: Nurgali Rinat (FE).
+No card details, pending/failed/confirmed/expired states.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,High,sprint-4,,
+11204,1012,Sub-task,US-12 | Test settlement and expiry,"Owner: Duisenali Temirlan (QA).
+A38–A43 and late events; verify exactly-once effects.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,High,sprint-4,,
+11205,1012,Sub-task,US-12 | Collect MVP acceptance and usability evidence,"Owner: Duisenali Temirlan (QA).
+O4: all critical checks; >=90% of >=30 executed; 4/5 players within 5 min; 2/3 owners.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,High,sprint-4,,
+11206,1012,Sub-task,US-12 | Collect operator feedback and review MVP,"Owner: Kazybek Abylaikhan (PM).
+O5: seek feedback from >=3 actual operators; record willingness, occupancy data and objections.
+Evidence: attach PR/test/run notes and actual worklog; no completion asserted.",To Do,High,sprint-4,,
+2001,500,Story,R2-01 — Team and player matching,"Profiles, team discovery, transparent matching rules; confirm criteria in grooming.
+Candidate only; not estimated or committed. Groom, split, estimate and approve before assigning Sprint 5 or 6.",To Do,Medium,release-2,,
+2002,500,Story,R2-02 — Additional sports and city coverage,"Extend venue data and sport-specific rules; confirm pilot scope.
+Candidate only; not estimated or committed. Groom, split, estimate and approve before assigning Sprint 5 or 6.",To Do,Medium,release-2,,
+2003,600,Story,R2-03 — Split payment refinements,"Define group shares, rounding and settlement; sandbox only unless approval.
+Candidate only; not estimated or committed. Groom, split, estimate and approve before assigning Sprint 5 or 6.",To Do,Medium,release-2,,
+2004,600,Story,R2-04 — Flexible pricing,"Owner price rules by time/day and immutable booking snapshots.
+Candidate only; not estimated or committed. Groom, split, estimate and approve before assigning Sprint 5 or 6.",To Do,Medium,release-2,,
+2005,600,Story,R2-05 — Owner business analytics,"Occupancy, simulated revenue and match conversion from authorized records.
+Candidate only; not estimated or committed. Groom, split, estimate and approve before assigning Sprint 5 or 6.",To Do,Medium,release-2,,
+2006,600,Story,R2-06 — Reviews and ratings,"Eligibility after completed bookings; moderation and duplicate prevention.
+Candidate only; not estimated or committed. Groom, split, estimate and approve before assigning Sprint 5 or 6.",To Do,Medium,release-2,,
+2007,600,Story,R2-07 — Notifications,"Booking and match reminders/status changes; preferences and delivery behavior.
+Candidate only; not estimated or committed. Groom, split, estimate and approve before assigning Sprint 5 or 6.",To Do,Medium,release-2,,

@@ -1,0 +1,14 @@
+33 objects imported automatically (use -v 2 for details).
+
+A lone mock flag does not enable simulation in production.
+33 objects imported automatically (use -v 2 for details).
+
+Both explicit flags enable only simulation, with seeding still disabled.
+Chromium HTTPS: no CSP errors, demo banner disabled, cross-origin CSRF rejected, registration/login/logout and Secure HttpOnly SameSite=Lax cookies verified.
+NAME                  IMAGE                                                                                             COMMAND                  SERVICE        CREATED              STATUS                        PORTS
+oyna-backend-1        oyna-backend                                                                                      "sh entrypoint.sh"       backend        3 minutes ago        Up 3 minutes (healthy)        
+oyna-db-1             postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7   "docker-entrypoint.s…"   db             3 minutes ago        Up 3 minutes (healthy)        5432/tcp
+oyna-frontend-1       oyna-frontend                                                                                     "/docker-entrypoint.…"   frontend       About a minute ago   Up About a minute (healthy)   80/tcp, 127.0.0.1:8080->8080/tcp
+oyna-match-worker-1   oyna-match-worker                                                                                 "python manage.py ex…"   match-worker   3 minutes ago        Up 3 minutes (healthy)        
+Final proxy transfer bytes: 166047
+Content-Encoding: gzip

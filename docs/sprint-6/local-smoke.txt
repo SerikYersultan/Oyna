@@ -1,0 +1,10 @@
+Health responds 200. Catalog has 38 labeled facilities, with all six sports available in each of three cities.
+Astana padel availability exposes a bookable slot. Public review average is 4.5 across two verified samples.
+Player inboxes contain actual booking, upcoming reminder, team invitation and split invitation notices.
+Owner analytics return scoped booking, capacity, observed-match and simulated-refund metrics. CSV succeeds. Staff access returns 403.
+Admin can inspect the actual overview, approval queue, sample complaint and mock payments. Eight frontend routes return the application shell.
+SERVICE        STATUS
+backend        Up 2 minutes (healthy)
+db             Up 3 hours (healthy)
+frontend       Up 2 minutes (healthy)
+match-worker   Up 2 minutes (healthy)

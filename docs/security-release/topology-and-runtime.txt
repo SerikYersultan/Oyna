@@ -1,0 +1,18 @@
+/oyna-gate-production-db-1 health=healthy user=postgres published={} readonly=false caps_dropped=["ALL"] security_options=["no-new-privileges:true"] networks=oyna-gate-production_database 
+/oyna-gate-production-backend-1 health=healthy user=oyna published={} readonly=true caps_dropped=["ALL"] security_options=["no-new-privileges:true"] networks=oyna-gate-production_application oyna-gate-production_database 
+/oyna-gate-production-match-worker-1 health=healthy user=oyna published={} readonly=true caps_dropped=["ALL"] security_options=["no-new-privileges:true"] networks=oyna-gate-production_database 
+/oyna-gate-production-frontend-1 health=healthy user= published={"8443/tcp":[{"HostIp":"127.0.0.1","HostPort":"8443"}]} readonly=false caps_dropped=null security_options=["no-new-privileges:true"] networks=oyna-gate-production_application oyna-gate-production_edge 
+oyna-gate-production_application internal=true
+oyna-gate-production_database internal=true
+c 180007
+Database name unavailable from the edge. sqlite-libs, Perl, GCC and the CPython SQLite extension absent from the application image.
+/oyna-gate-demo-db-1 health=healthy user=postgres published={} readonly=false caps_dropped=["ALL"] security_options=["no-new-privileges:true"] networks=oyna-gate-demo_database 
+/oyna-gate-demo-backend-1 health=healthy user=oyna published={} readonly=true caps_dropped=["ALL"] security_options=["no-new-privileges:true"] networks=oyna-gate-demo_application oyna-gate-demo_database 
+/oyna-gate-demo-match-worker-1 health=healthy user=oyna published={} readonly=true caps_dropped=["ALL"] security_options=["no-new-privileges:true"] networks=oyna-gate-demo_database 
+/oyna-gate-demo-frontend-1 health=healthy user= published={"8443/tcp":[{"HostIp":"127.0.0.1","HostPort":"8444"}]} readonly=false caps_dropped=null security_options=["no-new-privileges:true"] networks=oyna-gate-demo_application oyna-gate-demo_edge 
+oyna-gate-demo_application internal=true
+oyna-gate-demo_database internal=true
+c 180007
+Database name unavailable from the edge. sqlite-libs, Perl, GCC and the CPython SQLite extension absent from the application image.
+production edge resolves Gunicorn through the application network and cannot resolve the DB service.
+demo edge resolves Gunicorn through the application network and cannot resolve the DB service.

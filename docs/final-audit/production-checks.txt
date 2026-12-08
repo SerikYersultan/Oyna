@@ -1,0 +1,27 @@
+NAME                                   IMAGE                                COMMAND                  SERVICE        CREATED              STATUS                        PORTS
+oyna-final-production-backend-1        oyna-final-production-backend        "sh entrypoint.sh"       backend        About a minute ago   Up About a minute (healthy)   
+oyna-final-production-db-1             oyna-final-production-db             "docker-entrypoint.s…"   db             About a minute ago   Up About a minute (healthy)   5432/tcp
+oyna-final-production-frontend-1       oyna-final-production-frontend       "/docker-entrypoint.…"   frontend       About a minute ago   Up 54 seconds (healthy)       80/tcp, 127.0.0.1:8443->8443/tcp
+oyna-final-production-match-worker-1   oyna-final-production-match-worker   "python manage.py ex…"   match-worker   About a minute ago   Up 54 seconds (healthy)       
+System check identified some issues:
+
+WARNINGS:
+?: (security.W005) You have not set the SECURE_HSTS_INCLUDE_SUBDOMAINS setting to True. Without this, your site is potentially vulnerable to attack via an insecure connection to a subdomain. Only set this to True if you are certain that all subdomains of your domain should be served exclusively via SSL.
+?: (security.W021) You have not set the SECURE_HSTS_PRELOAD setting to True. Without this, your site cannot be submitted to the browser preload list.
+
+System check identified 2 issues (0 silenced).
+33 objects imported automatically (use -v 2 for details).
+
+Empty app and disabled demo flags confirmed. Application role: ('oyna_app', False, False, False)
+Database process runs as non-root with no gosu helper.
+Lookup values ready for 3 cities and 6 sports.
+{"status": "ok"}
+strict-transport-security: max-age=31536000
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+x-content-type-options: nosniff
+referrer-policy: same-origin
+x-frame-options: DENY
+permissions-policy: camera=(), microphone=(), geolocation=()
+Unknown host API status: 400
+Chromium HTTPS: no CSP errors, demo banner disabled, cross-origin CSRF rejected, registration/login/logout and Secure HttpOnly SameSite=Lax cookies verified.
+Bookworm to Alpine isolated logical restore matched migrations/facilities/bookings/matches: 32|38|8|4

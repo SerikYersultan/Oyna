@@ -1,0 +1,35 @@
+Running 5 tests using 1 worker
+[1/5] tests/sprint-6.spec.ts:56:1 › R2-02 and S6 locale filter multi-sport venues and persist Russian, Kazakh and theme settings
+[2/5] tests/sprint-6.spec.ts:101:1 › R2-02 and R2-07 book an Astana padel venue and manage persisted notifications
+[3/5] tests/sprint-6.spec.ts:134:1 › R2-06 verified review, safe text, owner response, report and moderator action
+[4/5] tests/sprint-6.spec.ts:211:1 › R2-05 owner analytics uses real totals, compares facilities and exports CSV
+[5/5] tests/sprint-6.spec.ts:248:1 › S6 admin searches, suspends and reactivates a player, then inspects audit records
+  5 passed (18.5s)
+Running 26 tests using 1 worker
+[1/26] tests/sprint-1.spec.ts:40:1 › US-02 homepage and catalog load real PostgreSQL sample venues
+[2/26] tests/sprint-1.spec.ts:60:1 › US-01 player registration, validation, duplicate email, login, refresh and logout
+[3/26] tests/sprint-1.spec.ts:99:1 › US-01 owner signup shows server-issued pending status
+[4/26] tests/sprint-1.spec.ts:119:3 › US-01 seeded Owner has a role-aware account and can sign out
+[5/26] tests/sprint-1.spec.ts:119:3 › US-01 seeded Admin has a role-aware account and can sign out
+[6/26] tests/sprint-1.spec.ts:135:1 › US-02 handles loading, network failure, retry and empty catalog
+[7/26] tests/sprint-1.spec.ts:154:1 › US-02 bad pagination has a route back to the first page
+[8/26] tests/sprint-1.spec.ts:161:1 › Keyboard, themes and responsive layouts at 390, 768, 1024 and 1440 px
+[9/26] tests/sprint-2.spec.ts:47:1 › US-03 catalog filters by city, sport, price, date and availability and keeps URL state
+[10/26] tests/sprint-2.spec.ts:81:1 › US-04 and US-05 browse real gallery, the Almaty calendar and missing-venue state
+[11/26] tests/sprint-2.spec.ts:102:1 › US-09 pending owner creates a facility, admin reviews in order, owner publishes and manages slots
+[12/26] tests/sprint-2.spec.ts:184:1 › Player and guest routes enforce workspace role
+[13/26] tests/sprint-2.spec.ts:194:1 › Sprint 2 public visual and accessibility checks at 390, 768, 1024 and 1440 px
+[14/26] tests/sprint-2.spec.ts:218:1 › Sprint 2 verifies Business schedule and admin layouts in both themes
+[15/26] tests/sprint-3.spec.ts:59:1 › US-06 and US-08 search through confirmation, owner history, and cancellation
+[16/26] tests/sprint-3.spec.ts:125:1 › US-07 a competing reservation refreshes a stale checkout
+[17/26] tests/sprint-3.spec.ts:156:1 › US-06 server price changes require explicit confirmation of the new quote
+[18/26] tests/sprint-3.spec.ts:184:1 › Sprint 3 renders checkout and booking history at four widths in light and dark
+[19/26] tests/sprint-4.spec.ts:58:1 › US-10 owner publishes, US-11 player sees the hold, fails payment, rejoins and withdraws
+[20/26] tests/sprint-4.spec.ts:123:1 › US-12 seeded match-player can see group booking and expired refund
+[21/26] tests/sprint-4.spec.ts:146:1 › Sprint 4 discovery and match detail render at four widths and in dark mode
+[22/26] tests/sprint-5.spec.ts:66:1 › R2-01 player creates and validates profile, keeps preferences private, then publishes details
+[23/26] tests/sprint-5.spec.ts:108:1 › R2-01 captain manages recruitment and recommendations; application, invitation and leave work across sessions
+[24/26] tests/sprint-5.spec.ts:168:1 › R2-03 private split shows equal shares, collects custom shares and refunds once on booking cancellation
+[25/26] tests/sprint-5.spec.ts:239:1 › R2-04 owner configures a tariff and checkout requires explicit confirmation of the updated quote
+[26/26] tests/sprint-5.spec.ts:286:1 › Sprint 5 responsive Community and Pricing screens render and pass accessibility checks
+  26 passed (1.3m)

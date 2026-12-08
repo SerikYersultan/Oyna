@@ -1,0 +1,20 @@
+System check identified some issues:
+
+WARNINGS:
+?: (security.W005) You have not set the SECURE_HSTS_INCLUDE_SUBDOMAINS setting to True. Without this, your site is potentially vulnerable to attack via an insecure connection to a subdomain. Only set this to True if you are certain that all subdomains of your domain should be served exclusively via SSL.
+?: (security.W021) You have not set the SECURE_HSTS_PRELOAD setting to True. Without this, your site cannot be submitted to the browser preload list.
+
+System check identified 2 issues (0 silenced).
+33 objects imported automatically (use -v 2 for details).
+
+Production Django DEBUG and seed flags are off, DB role is restricted, and linked SSL and libpq versions passed.
+Protected profile: Secure, HttpOnly, SameSite=Lax staff session verified and logout revoked access.
+Player access to administrative data denied. No external payment transport was used.
+Trusted certificate, TLS headers, private role checks, unknown host and cross-origin CSRF verified.
+33 objects imported automatically (use -v 2 for details).
+
+Production Django DEBUG and seed flags are off, DB role is restricted, and linked SSL and libpq versions passed.
+Demo: Admin sign-in and participant self-registration rejected over verified HTTPS.
+Demo: owned mock intent settled and identical replay returned the same receipt.
+Player access to administrative data denied. No external payment transport was used.
+Trusted certificate, TLS headers, private role checks, unknown host and cross-origin CSRF verified.

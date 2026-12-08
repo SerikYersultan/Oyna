@@ -1,0 +1,17 @@
+Found 91 test(s).
+test_a18_ten_independent_postgresql_same_slot_races (apps.bookings.tests.BookingConcurrencyTests.test_a18_ten_independent_postgresql_same_slot_races) ... A18 trial 01: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 02: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 03: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 04: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 05: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 06: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 07: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 08: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 09: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 10: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+test_a59_booking_and_base_rate_change_serialize (apps.pricing.tests.PriceRace.test_a59_booking_and_base_rate_change_serialize) ... Pricing race: PATCH 200, reservation 409; distinct PostgreSQL connections
+test_a53_simultaneous_same_payment_retry_settles_once (apps.splits.tests.SplitConcurrency.test_a53_simultaneous_same_payment_retry_settles_once) ... Split race payment retry: [200, 200]; distinct PostgreSQL connections
+test_a54_cancellation_and_different_player_settlement_serialize (apps.splits.tests.SplitConcurrency.test_a54_cancellation_and_different_player_settlement_serialize) ... Split race payment vs cancellation: [200, 200]; distinct PostgreSQL connections
+Ran 91 tests in 21.456s
+OK
+test_a54_cancellation_and_different_player_settlement_serialize (apps.splits.tests.SplitConcurrency.test_a54_cancellation_and_different_player_settlement_serialize) ... Split race payment vs cancellation: [409, 200]; distinct PostgreSQL connections

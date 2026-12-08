@@ -1,0 +1,14 @@
+A18 trial 01: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 02: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 03: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 04: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 05: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 06: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 07: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 08: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 09: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 10: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+test_owner_block_and_reservation_race_no_orphan_records (apps.bookings.tests.BookingConcurrencyTests.test_owner_block_and_reservation_race_no_orphan_records) ... ok
+test_same_player_concurrent_retry_replays_one_booking_across_connections (apps.bookings.tests.BookingConcurrencyTests.test_same_player_concurrent_retry_replays_one_booking_across_connections) ... ok
+Ran 50 tests in 6.935s
+OK

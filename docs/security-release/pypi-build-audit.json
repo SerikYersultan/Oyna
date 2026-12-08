@@ -1,0 +1,20 @@
+[
+  {
+    "package": "packaging",
+    "version": "26.4",
+    "advisories": [],
+    "yanked": false
+  },
+  {
+    "package": "setuptools",
+    "version": "84.1.0",
+    "advisories": [],
+    "yanked": false
+  },
+  {
+    "package": "wheel",
+    "version": "0.46.3",
+    "advisories": [],
+    "yanked": false
+  }
+]

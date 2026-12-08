@@ -1,0 +1,18 @@
+npm notice run oyna-frontend@2.0.0 test
+npm notice run playwright test tests/sprint-6.spec.ts tests/final-audit.spec.ts --reporter=line --output /tmp/oyna-gate-current-artifacts.V7CNxd
+
+Running 9 tests using 1 worker
+
+(node:602617) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/9] tests/final-audit.spec.ts:61:1 › final mobile catalog keeps venue results visible and filters accessible by keyboard
+[2/9] tests/final-audit.spec.ts:88:1 › final public routes render in three languages and preserve fixture names
+[3/9] tests/final-audit.spec.ts:141:1 › final owner, player and admin workspaces remain usable across widths and themes
+[4/9] tests/final-audit.spec.ts:224:1 › final request limits and CSRF reject unauthorized writes
+[5/9] tests/sprint-6.spec.ts:56:1 › R2-02 and S6 locale filter multi-sport venues and persist Russian, Kazakh and theme settings
+[6/9] tests/sprint-6.spec.ts:101:1 › R2-02 and R2-07 book an Astana padel venue and manage persisted notifications
+[7/9] tests/sprint-6.spec.ts:134:1 › R2-06 verified review, safe text, owner response, report and moderator action
+[8/9] tests/sprint-6.spec.ts:211:1 › R2-05 owner analytics uses real totals, compares facilities and exports CSV
+[9/9] tests/sprint-6.spec.ts:248:1 › S6 admin searches, suspends and reactivates a player, then inspects audit records
+  9 passed (1.0m)

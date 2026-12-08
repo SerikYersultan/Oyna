@@ -1,0 +1,27 @@
+Found 102 test(s).
+test_a60_a61_analytics_filters_occupancy_and_repeat_players (apps.operations.tests.OperationsTest.test_a60_a61_analytics_filters_occupancy_and_repeat_players) ... ok
+test_a62_zero_cross_owner_admin_and_csv (apps.operations.tests.OperationsTest.test_a62_zero_cross_owner_admin_and_csv) ... ok
+test_a63_ledger_and_recovered_value_are_separate (apps.operations.tests.OperationsTest.test_a63_ledger_and_recovered_value_are_separate) ... ok
+test_a64_verified_review_authorization_and_rating_validation (apps.operations.tests.OperationsTest.test_a64_verified_review_authorization_and_rating_validation) ... ok
+test_a65_review_state_reporting_and_averages (apps.operations.tests.OperationsTest.test_a65_review_state_reporting_and_averages) ... ok
+test_a66_notifications_deduplication_privacy_and_preferences (apps.operations.tests.OperationsTest.test_a66_notifications_deduplication_privacy_and_preferences) ... ok
+test_a67_worker_reminders_once_only_for_upcoming_confirmed (apps.operations.tests.OperationsTest.test_a67_worker_reminders_once_only_for_upcoming_confirmed) ... ok
+test_a68_admin_suspension_revokes_sessions_and_keeps_bookings (apps.operations.tests.OperationsTest.test_a68_admin_suspension_revokes_sessions_and_keeps_bookings) ... ok
+test_a69_other_sport_city_reserves_and_open_match_rejects (apps.operations.tests.OperationsTest.test_a69_other_sport_city_reserves_and_open_match_rejects) ... ok
+test_a70_match_and_owner_events_notify_in_transaction (apps.operations.tests.OperationsTest.test_a70_match_and_owner_events_notify_in_transaction) ... ok
+test_a70_team_and_split_invitations_and_application_notice (apps.operations.tests.OperationsTest.test_a70_team_and_split_invitations_and_application_notice) ... ok
+test_a18_ten_independent_postgresql_same_slot_races (apps.bookings.tests.BookingConcurrencyTests.test_a18_ten_independent_postgresql_same_slot_races) ... A18 trial 01: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 02: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 03: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 04: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 05: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 06: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 07: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 08: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 09: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 10: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+test_a59_booking_and_base_rate_change_serialize (apps.pricing.tests.PriceRace.test_a59_booking_and_base_rate_change_serialize) ... Pricing race: PATCH 200, reservation 409; distinct PostgreSQL connections
+test_a53_simultaneous_same_payment_retry_settles_once (apps.splits.tests.SplitConcurrency.test_a53_simultaneous_same_payment_retry_settles_once) ... Split race payment retry: [200, 200]; distinct PostgreSQL connections
+test_a54_cancellation_and_different_player_settlement_serialize (apps.splits.tests.SplitConcurrency.test_a54_cancellation_and_different_player_settlement_serialize) ... Split race payment vs cancellation: [200, 200]; distinct PostgreSQL connections
+Ran 102 tests in 18.758s
+OK

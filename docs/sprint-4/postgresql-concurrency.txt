@@ -1,0 +1,22 @@
+A18 trial 01: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 02: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 03: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 04: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 05: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 06: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 07: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 08: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 09: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 10: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+Match race final place: [409, 201]; distinct PostgreSQL connections
+Match race payment retry: [200, 200]; distinct PostgreSQL connections
+Match race distinct owners: [201, 404]; distinct PostgreSQL connections
+Match race final payment vs expiry: [200, True]; distinct PostgreSQL connections
+Match race private vs publication: [409, 201]; distinct PostgreSQL connections
+Match race same event key different payments: [409, 200]; distinct PostgreSQL connections
+Match race duplicate join: [201, 200]; distinct PostgreSQL connections
+Match race settlement replay: ['fa91c895-3c59-4d96-925f-b2d2d2ec86f5', 'fa91c895-3c59-4d96-925f-b2d2d2ec86f5']; distinct PostgreSQL connections
+Match race duplicate publication: [201, 409]; distinct PostgreSQL connections
+Match race withdrawal vs success: [200, 200]; distinct PostgreSQL connections
+Ran 73 tests in 11.606s
+OK

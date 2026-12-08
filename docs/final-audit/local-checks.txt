@@ -1,0 +1,9 @@
+Existing named database volume after upgrade: oyna_postgres_data
+Engine version before and after
+17.10 (Debian 17.10-1.pgdg12+1)
+17.12 (Debian 17.12-1.pgdg12+1)
+Persisted counts, active conflicts (zero) and exclusion index definitions match.
+{"status": "ok"}
+candidate HTTP JavaScript transfer bytes 166047
+Content-Encoding: gzip
+No changes detected

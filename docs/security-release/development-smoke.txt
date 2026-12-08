@@ -1,0 +1,10 @@
+NAME                  IMAGE                                                                                             COMMAND                  SERVICE        CREATED             STATUS                       PORTS
+oyna-backend-1        oyna-backend                                                                                      "sh entrypoint.sh"       backend        30 seconds ago      Up 19 seconds (healthy)      
+oyna-db-1             postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7   "docker-entrypoint.s…"   db             About an hour ago   Up About an hour (healthy)   5432/tcp
+oyna-frontend-1       oyna-frontend                                                                                     "/docker-entrypoint.…"   frontend       59 minutes ago      Up 59 minutes (healthy)      80/tcp, 127.0.0.1:8080->8080/tcp
+oyna-match-worker-1   oyna-match-worker                                                                                 "python manage.py ex…"   match-worker   29 seconds ago      Up 6 seconds (healthy)       
+Original container and named volume preserved. Application counts and database constraint definitions unchanged.
+{"status": "ok"}
+player /bookings My bookings
+owner /owner/analytics Analytics
+admin /admin/users User management

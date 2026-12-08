@@ -1,0 +1,110 @@
+name: oyna-production
+x-operational: &operational
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+x-application-security: &application_security
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 128
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,size=64m,mode=1777
+
+services:
+  db:
+    <<: *operational
+    build: ./deployment/postgres
+    networks: [database]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-oyna}
+      POSTGRES_USER: ${POSTGRES_USER:-oyna_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set the production database administrator password}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-oyna_app}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set the separate production application database password}
+    volumes:
+      - production_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  backend:
+    <<: [*operational, *application_security]
+    build: ./backend
+    networks: [application, database]
+    environment: &application
+      POSTGRES_DB: ${POSTGRES_DB:-oyna}
+      POSTGRES_USER: ${POSTGRES_APP_USER:-oyna_app}
+      POSTGRES_PASSWORD: ${POSTGRES_APP_PASSWORD:?Set the separate production application database password}
+      POSTGRES_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings_production
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Generate a separate production Django key}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:?Configure concrete hosts}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:?Configure HTTPS origins}
+      OYNA_DEV_SEED: "0"
+      OYNA_ISOLATED_DEMO: ${OYNA_ISOLATED_DEMO:-0}
+      OYNA_MOCK_PAYMENTS: ${OYNA_MOCK_PAYMENTS:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; from urllib.request import Request, urlopen; urlopen(Request('http://127.0.0.1:8000/api/v1/health/', headers={'Host': os.environ['DJANGO_ALLOWED_HOSTS'].split(',')[0].strip(), 'X-Forwarded-Proto': 'https'}), timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  match-worker:
+    <<: [*operational, *application_security]
+    build: ./backend
+    networks: [database]
+    command: ["python", "manage.py", "expire_matches", "--watch", "--heartbeat", "/tmp/oyna-match-heartbeat"]
+    environment: *application
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; from time import time; raise SystemExit(not 0 <= time() - float(Path('/tmp/oyna-match-heartbeat').read_text()) < 25)"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+
+  frontend:
+    <<: *operational
+    networks: [edge, application]
+    security_opt: ["no-new-privileges:true"]
+    build:
+      context: ./frontend
+      args:
+        VITE_OYNA_DEMO_BANNER: ${OYNA_ISOLATED_DEMO:-0}
+    ports:
+      - "${OYNA_BIND_ADDRESS:-127.0.0.1}:${OYNA_HTTPS_PORT:-8443}:8443"
+    volumes:
+      - ./deployment/nginx-production.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${OYNA_TLS_CERT:?Path to TLS certificate chain}:/etc/oyna/tls.crt:ro
+      - ${OYNA_TLS_KEY:?Path to TLS private key}:/etc/oyna/tls.key:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-check-certificate", "-q", "-O", "/dev/null", "https://127.0.0.1:8443/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+networks:
+  edge:
+  application:
+    internal: true
+  database:
+    internal: true
+
+volumes:
+  production_postgres:

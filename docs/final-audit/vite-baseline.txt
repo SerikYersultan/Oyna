@@ -1,0 +1,15 @@
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 64 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              0.61 kB │ gzip:   0.37 kB
+dist/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2    8.52 kB
+dist/assets/manrope-greek-wght-normal-DL7QRZyv.woff2         9.44 kB
+dist/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2     14.50 kB
+dist/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2    15.12 kB
+dist/assets/manrope-latin-wght-normal-DHIcAJRg.woff2        24.83 kB
+dist/assets/index-jFQ80RpL.css                              57.56 kB │ gzip:  15.51 kB
+dist/assets/index-DRHmJXco.js                              574.42 kB │ gzip: 157.51 kB
+
+✓ built in 363ms

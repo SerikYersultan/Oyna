@@ -1,0 +1,4 @@
+Demo · Ten-player kickoff http://localhost:8080/matches/f1bde603-1de5-4ea5-ac26-c6ba457b0e3b
+CONFIRMED with group booking 8e3e96e7-a472-4d61-91f1-03a96fb41a14.
+Demo · Incomplete match http://localhost:8080/matches/b6f23b42-36a5-4b82-b949-c9d6b05e457f
+EXPIRED with 8 mock refunds and a released claim.

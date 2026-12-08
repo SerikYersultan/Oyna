@@ -1,0 +1,50 @@
+[
+  {
+    "package": "asgiref",
+    "version": "3.13.0",
+    "advisories": [],
+    "yanked": false
+  },
+  {
+    "package": "django",
+    "version": "5.2.19",
+    "advisories": [],
+    "yanked": false
+  },
+  {
+    "package": "djangorestframework",
+    "version": "3.18.3",
+    "advisories": [],
+    "yanked": false
+  },
+  {
+    "package": "gunicorn",
+    "version": "27.0.1",
+    "advisories": [],
+    "yanked": false
+  },
+  {
+    "package": "psycopg",
+    "version": "3.3.9",
+    "advisories": [],
+    "yanked": false
+  },
+  {
+    "package": "psycopg-c",
+    "version": "3.3.9",
+    "advisories": [],
+    "yanked": false
+  },
+  {
+    "package": "sqlparse",
+    "version": "0.6.1",
+    "advisories": [],
+    "yanked": false
+  },
+  {
+    "package": "tzdata",
+    "version": "2026.6",
+    "advisories": [],
+    "yanked": false
+  }
+]

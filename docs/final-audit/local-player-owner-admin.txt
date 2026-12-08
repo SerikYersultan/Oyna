@@ -1,0 +1,3 @@
+player /bookings My bookings
+owner /owner/analytics Analytics
+admin /admin/users User management

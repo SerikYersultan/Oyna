@@ -1,0 +1,66 @@
+name: PostgreSQL and frontend QA
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COMPOSE_PROJECT_NAME: oyna-ci
+      OYNA_QA_URL: http://localhost:8081
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.16.0
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Environment bootstrap and backend lint
+        run: |
+          python3 -m unittest discover -s scripts
+          python3 scripts/init-local-env.py
+          python3 -m venv /tmp/oyna-ci-lint
+          /tmp/oyna-ci-lint/bin/pip install 'ruff==0.17.6'
+          /tmp/oyna-ci-lint/bin/ruff check backend scripts
+      - name: PostgreSQL, migrations and backend regression
+        run: |
+          docker compose -f compose.yaml -f compose.qa.yaml up --build -d --wait
+          docker compose exec -T backend python manage.py makemigrations --check --dry-run
+          docker compose exec -T backend python -u manage.py test
+      - name: Frontend lint, type checking and production build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          node scripts/check-translations.mjs
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Chromium regression on base fixtures
+        run: |
+          set -a
+          . ./.env
+          set +a
+          docker compose exec -T backend python manage.py demo_matches --run
+          docker compose exec -T backend python manage.py seed_sprint5
+          npm --prefix frontend test -- tests/sprint-[1-5].spec.ts
+      - name: Chromium regression on expanded fixtures
+        run: |
+          set -a
+          . ./.env
+          set +a
+          docker compose stop
+          docker compose -f compose.yaml -f compose.qa.yaml up -d --wait
+          docker compose exec -T backend python manage.py seed_sprint6
+          docker compose exec -T backend python manage.py demo_matches
+          npm --prefix frontend test -- tests/sprint-6.spec.ts tests/final-audit.spec.ts
+      - name: Stop isolated services
+        if: always()
+        run: docker compose -f compose.yaml -f compose.qa.yaml stop

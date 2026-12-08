@@ -1,0 +1,6 @@
+Loopback HTTP 200: health, 20-venue catalog and seven UI routes
+Public Community: four flagged sample profiles and two fictional teams
+Authenticated captain: recommendation score 92; three split shares sum to 12,451 KZT
+Authenticated invitee: one assigned share with private booking ID and total withheld
+Authenticated owner: date-specific Almaty preview gives 7,200 KZT off-peak and 12,451 KZT peak
+Docker Compose health: backend, db, frontend and match-worker healthy

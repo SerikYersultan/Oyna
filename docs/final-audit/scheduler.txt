@@ -1,0 +1,4 @@
+33 objects imported automatically (use -v 2 for details).
+
+Actual cutoff: 2026-12-01T17:13:06.006858+00:00
+Worker expired the match, released the claim, and recorded exactly 1 mock refund.

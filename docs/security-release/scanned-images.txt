@@ -1,0 +1,7 @@
+Trivy 0.76.2 DB: {"Version":2,"NextUpdate":"2026-12-02T13:06:31.321709542Z","UpdatedAt":"2026-12-01T13:06:31.321709952Z","DownloadedAt":"2026-12-01T16:47:15.463240663Z"}
+
+sha256:58193b1ed5eebcdcc8c0fd767e671346e801c6897dcf6caaf8e435e842514428 oyna-gate-production-backend:latest
+sha256:28f1fa77c56baf0229bd39526a25f3e7bf60aba5826ed696c35f0a69b90da86b oyna-gate-production-match-worker:latest
+sha256:c05c9b0fa4b59fc695de9203db257cd16cd6878324f2357a3fe09e8ecc2de280 oyna-gate-production-frontend:latest
+sha256:cec2db7bac672741cbe7d2488f6dd84617734fc6d8479d56fe7dce7d22433c92 oyna-gate-production-db:latest
+sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7 local-only development PostgreSQL 17.12 Bookworm

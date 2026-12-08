@@ -1,0 +1,69 @@
+services:
+  db:
+    image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-oyna}
+      POSTGRES_USER: ${POSTGRES_USER:-oyna}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate a local .env before starting}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  backend:
+    build: ./backend
+    environment: &backend_environment
+      POSTGRES_DB: ${POSTGRES_DB:-oyna}
+      POSTGRES_USER: ${POSTGRES_USER:-oyna}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate a local .env before starting}
+      POSTGRES_HOST: db
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Generate a local .env before starting}
+      OYNA_DEV_MODE: ${OYNA_DEV_MODE:-0}
+      OYNA_MOCK_PAYMENTS: ${OYNA_MOCK_PAYMENTS:-0}
+      OYNA_DEV_SEED: ${OYNA_DEV_SEED:-0}
+      OYNA_DEMO_PASSWORD: ${OYNA_DEMO_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/api/v1/health/', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  match-worker:
+    build: ./backend
+    command: ["python", "manage.py", "expire_matches", "--watch", "--heartbeat", "/tmp/oyna-match-heartbeat"]
+    environment:
+      <<: *backend_environment
+      OYNA_DEV_SEED: "0"
+      OYNA_DEMO_PASSWORD: ""
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; from time import time; raise SystemExit(not 0 <= time() - float(Path('/tmp/oyna-match-heartbeat').read_text()) < 25)"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    ports:
+      - "127.0.0.1:${OYNA_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:

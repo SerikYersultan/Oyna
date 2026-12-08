@@ -1,0 +1,4 @@
+baseline homepage sport lookups 2 city lookups 1 JS requests 1
+baseline mobile catalog first-page cards 20 unique image requests 7
+candidate homepage sport lookups 1 city lookups 0 JS requests 1
+candidate mobile catalog first-page cards 20 unique image requests 4

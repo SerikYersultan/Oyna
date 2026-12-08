@@ -1,0 +1,183 @@
+Found 109 test(s).
+Creating test database for alias 'default' ('test_oyna')...
+Operations to perform:
+  Synchronize unmigrated apps: postgres, rest_framework
+  Apply all migrations: accounts, auth, bookings, community, contenttypes, facilities, matches, operations, pricing, sessions, splits
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying accounts.0001_initial... OK
+  Applying facilities.0001_initial... OK
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0002_initial... OK
+  Applying accounts.0003_user_owner_review_reason... OK
+  Applying accounts.0004_user_auth_epoch... OK
+  Applying facilities.0002_scheduling_and_verification... OK
+  Applying facilities.0003_slotclaim_unique_active_claim_per_slot... OK
+  Applying matches.0001_initial... OK
+  Applying bookings.0001_initial... OK
+  Applying bookings.0002_booking_match_alter_booking_player_and_more... OK
+  Applying community.0001_initial... OK
+  Applying matches.0002_paymentevent_match_ledger_event_time... OK
+  Applying operations.0001_initial... OK
+  Applying pricing.0001_initial... OK
+  Applying sessions.0001_initial... OK
+  Applying splits.0001_initial... OK
+  Applying splits.0002_balanced_allocations... OK
+  Applying splits.0003_splitevent_split_ledger_event_time... OK
+System check identified no issues (0 silenced).
+test_a01_registration_and_sign_in (apps.accounts.tests.AccountTests.test_a01_registration_and_sign_in) ... ok
+test_a02_duplicate_normalized_email (apps.accounts.tests.AccountTests.test_a02_duplicate_normalized_email) ... ok
+test_a03_admin_and_privileged_fields_are_rejected (apps.accounts.tests.AccountTests.test_a03_admin_and_privileged_fields_are_rejected) ... ok
+test_active_session_cannot_register_or_log_in_as_another_account (apps.accounts.tests.AccountTests.test_active_session_cannot_register_or_log_in_as_another_account) ... ok
+test_anonymous_unsafe_requests_require_csrf_and_same_origin (apps.accounts.tests.AccountTests.test_anonymous_unsafe_requests_require_csrf_and_same_origin) ... ok
+test_database_rejects_owner_without_verification_state (apps.accounts.tests.AccountTests.test_database_rejects_owner_without_verification_state) ... ok
+test_database_rejects_role_escalation_via_staff_flag (apps.accounts.tests.AccountTests.test_database_rejects_role_escalation_via_staff_flag) ... ok
+test_generic_invalid_credentials_and_shared_throttle (apps.accounts.tests.AccountTests.test_generic_invalid_credentials_and_shared_throttle) ... ok
+test_logout_invalidates_session_and_requires_current_csrf (apps.accounts.tests.AccountTests.test_logout_invalidates_session_and_requires_current_csrf) ... ok
+test_password_and_name_validation (apps.accounts.tests.AccountTests.test_password_and_name_validation) ... ok
+test_pending_owner_and_trusted_admin (apps.accounts.tests.AccountTests.test_pending_owner_and_trusted_admin) ... ok
+test_public_demo_blocks_signup_admin_login_and_old_admin_sessions (apps.accounts.tests.AccountTests.test_public_demo_blocks_signup_admin_login_and_old_admin_sessions) ... ok
+test_a12_reserve_snapshots_price_and_creates_one_private_claim (apps.bookings.tests.PrivateBookingTests.test_a12_reserve_snapshots_price_and_creates_one_private_claim) ... ok
+test_a13_past_withdrawn_outside_hours_or_hidden_slot_cannot_be_reserved (apps.bookings.tests.PrivateBookingTests.test_a13_past_withdrawn_outside_hours_or_hidden_slot_cannot_be_reserved) ... ok
+test_a14_partial_owner_block_and_match_hold_reject_reservation (apps.bookings.tests.PrivateBookingTests.test_a14_partial_owner_block_and_match_hold_reject_reservation) ... ok
+test_a15_a22_cancel_releases_slot_rebooking_preserves_history (apps.bookings.tests.PrivateBookingTests.test_a15_a22_cancel_releases_slot_rebooking_preserves_history) ... ok
+test_a16_deadline_rejects_one_microsecond_late_and_accepts_exact_boundary (apps.bookings.tests.PrivateBookingTests.test_a16_deadline_rejects_one_microsecond_late_and_accepts_exact_boundary) ... ok
+test_a17_a23_a24_a25_private_history_and_detail_ownership_and_periods (apps.bookings.tests.PrivateBookingTests.test_a17_a23_a24_a25_private_history_and_detail_ownership_and_periods) ... ok
+test_a18_a19_a20_booked_and_overlapping_intervals_rejected_adjacent_accepted (apps.bookings.tests.PrivateBookingTests.test_a18_a19_a20_booked_and_overlapping_intervals_rejected_adjacent_accepted) ... ok
+test_a21_idempotent_create_replays_original_body_and_rejects_different_data (apps.bookings.tests.PrivateBookingTests.test_a21_idempotent_create_replays_original_body_and_rejects_different_data) ... ok
+test_failure_before_idempotency_commit_rolls_back_booking_and_claim_and_cancel (apps.bookings.tests.PrivateBookingTests.test_failure_before_idempotency_commit_rolls_back_booking_and_claim_and_cancel) ... ok
+test_owner_cannot_edit_slot_or_release_private_claim (apps.bookings.tests.PrivateBookingTests.test_owner_cannot_edit_slot_or_release_private_claim) ... ok
+test_owner_history_scoped_read_only_and_minimal_player_data (apps.bookings.tests.PrivateBookingTests.test_owner_history_scoped_read_only_and_minimal_player_data) ... ok
+test_price_manipulation_rejected_and_override_uses_server_rounding (apps.bookings.tests.PrivateBookingTests.test_price_manipulation_rejected_and_override_uses_server_rounding) ... ok
+test_roles_csrf_unknown_fields_and_missing_key (apps.bookings.tests.PrivateBookingTests.test_roles_csrf_unknown_fields_and_missing_key) ... ok
+test_a44_profile_creation_validation_and_csrf (apps.community.tests.CommunityTests.test_a44_profile_creation_validation_and_csrf) ... ok
+test_a45_discovery_and_privacy (apps.community.tests.CommunityTests.test_a45_discovery_and_privacy) ... ok
+test_a46_team_edit_browse_and_permissions (apps.community.tests.CommunityTests.test_a46_team_edit_browse_and_permissions) ... /usr/local/lib/python3.14/site-packages/rest_framework/pagination.py:198: UnorderedObjectListWarning: Pagination may yield inconsistent results with an unordered object_list: <class 'apps.community.models.Team'> QuerySet.
+  paginator = self.django_paginator_class(queryset, page_size)
+ok
+test_a47_application_accept_leave_rejoin_and_constraints (apps.community.tests.CommunityTests.test_a47_application_accept_leave_rejoin_and_constraints) ... ok
+test_a48_invitations_reject_withdraw_and_permissions (apps.community.tests.CommunityTests.test_a48_invitations_reject_withdraw_and_permissions) ... ok
+test_a49_explainable_rank_ties_missing_values_filters_and_private_profiles (apps.community.tests.CommunityTests.test_a49_explainable_rank_ties_missing_values_filters_and_private_profiles) ... ok
+test_a06_city_sport_text_price_and_sort_filter_before_pagination (apps.facilities.test_sprint_2.DiscoveryTests.test_a06_city_sport_text_price_and_sort_filter_before_pagination) ... ok
+test_a07_inclusive_price_range_empty_and_invalid_filters (apps.facilities.test_sprint_2.DiscoveryTests.test_a07_inclusive_price_range_empty_and_invalid_filters) ... ok
+test_a08_detail_reads_description_amenities_price_and_ordered_safe_photos (apps.facilities.test_sprint_2.DiscoveryTests.test_a08_detail_reads_description_amenities_price_and_ordered_safe_photos) ... ok
+test_a09_hidden_or_missing_venues_are_404_for_details_and_calendar (apps.facilities.test_sprint_2.DiscoveryTests.test_a09_hidden_or_missing_venues_are_404_for_details_and_calendar) ... ok
+test_a10_a11_calendar_projects_claims_without_leaking_identity (apps.facilities.test_sprint_2.DiscoveryTests.test_a10_a11_calendar_projects_claims_without_leaking_identity) ... ok
+test_date_and_availability_filter_use_projected_future_slots_and_exclude_released_claims (apps.facilities.test_sprint_2.DiscoveryTests.test_date_and_availability_filter_use_projected_future_slots_and_exclude_released_claims) ... ok
+test_a26_block_retry_key_release_and_availability (apps.facilities.test_sprint_2.ManagementTests.test_a26_block_retry_key_release_and_availability) ... ok
+test_a27_pending_owner_draft_and_ordered_admin_approvals (apps.facilities.test_sprint_2.ManagementTests.test_a27_pending_owner_draft_and_ordered_admin_approvals) ... ok
+test_a28_cross_owner_read_manage_and_release_rejected_without_mutation (apps.facilities.test_sprint_2.ManagementTests.test_a28_cross_owner_read_manage_and_release_rejected_without_mutation) ... ok
+test_admin_review_reason_and_filters (apps.facilities.test_sprint_2.ManagementTests.test_admin_review_reason_and_filters) ... ok
+test_existing_reservation_claim_protects_slot_and_cannot_be_released_by_owner (apps.facilities.test_sprint_2.ManagementTests.test_existing_reservation_claim_protects_slot_and_cannot_be_released_by_owner) ... ok
+test_guests_players_and_owners_cannot_use_wrong_roles_and_csrf_is_required (apps.facilities.test_sprint_2.ManagementTests.test_guests_players_and_owners_cannot_use_wrong_roles_and_csrf_is_required) ... ok
+test_invalid_intervals_overlap_slot_changes_and_working_hours (apps.facilities.test_sprint_2.ManagementTests.test_invalid_intervals_overlap_slot_changes_and_working_hours) ... ok
+test_a04_catalog_hides_ineligible_facilities_and_owner_data (apps.facilities.tests.CatalogTests.test_a04_catalog_hides_ineligible_facilities_and_owner_data) ... ok
+test_a05_no_visible_facilities (apps.facilities.tests.CatalogTests.test_a05_no_visible_facilities) ... ok
+test_lookups_and_health (apps.facilities.tests.CatalogTests.test_lookups_and_health) ... ok
+test_pagination_is_stable_and_rejects_nonexistent_pages (apps.facilities.tests.CatalogTests.test_pagination_is_stable_and_rejects_nonexistent_pages) ... ok
+test_seed_is_blocked_outside_development (apps.facilities.tests.CatalogTests.test_seed_is_blocked_outside_development) ... ok
+test_seed_is_deterministic_with_no_existing_record_reset (apps.facilities.tests.CatalogTests.test_seed_is_deterministic_with_no_existing_record_reset) ... ok
+test_unsafe_photo_urls_are_not_exposed (apps.facilities.tests.CatalogTests.test_unsafe_photo_urls_are_not_exposed) ... ok
+test_a29_publication_holds_empty_match_and_replays_same_key (apps.matches.tests.MatchAcceptance.test_a29_publication_holds_empty_match_and_replays_same_key) ... ok
+test_a30_private_owner_block_and_match_conflicts (apps.matches.tests.MatchAcceptance.test_a30_private_owner_block_and_match_conflicts) ... ok
+test_a31_invalid_cutoff_duration_and_price (apps.matches.tests.MatchAcceptance.test_a31_invalid_cutoff_duration_and_price) ... ok
+test_a32_a33_one_intent_per_active_join_and_capacity_counts (apps.matches.tests.MatchAcceptance.test_a32_a33_one_intent_per_active_join_and_capacity_counts) ... ok
+test_a35_closed_and_post_cutoff_joins_and_reads_do_not_expire (apps.matches.tests.MatchAcceptance.test_a35_closed_and_post_cutoff_joins_and_reads_do_not_expire) ... ok
+test_a36_failed_payment_releases_and_same_player_can_rejoin (apps.matches.tests.MatchAcceptance.test_a36_failed_payment_releases_and_same_player_can_rejoin) ... ok
+test_a37_paid_withdrawal_refunds_once_and_preserves_history (apps.matches.tests.MatchAcceptance.test_a37_paid_withdrawal_refunds_once_and_preserves_history) ... ok
+test_a38_a39_a43_tenth_payment_settles_same_hold_for_all_players (apps.matches.tests.MatchAcceptance.test_a38_a39_a43_tenth_payment_settles_same_hold_for_all_players) ... ok
+test_a40_expire_eight_refund_late_success_and_rebook (apps.matches.tests.MatchAcceptance.test_a40_expire_eight_refund_late_success_and_rebook) ... ok
+test_a41_event_and_request_receipts_do_not_duplicate_or_accept_inconsistent_keys (apps.matches.tests.MatchAcceptance.test_a41_event_and_request_receipts_do_not_duplicate_or_accept_inconsistent_keys) ... ok
+test_a42_invalid_hold_sets_review_flag_then_refunds (apps.matches.tests.MatchAcceptance.test_a42_invalid_hold_sets_review_flag_then_refunds) ... Open match 7a403ad8-4bec-4ef8-872a-062712ee51c8 has an invalid hold.
+ok
+test_authorization_csrf_price_tampering_mock_toggle_and_private_payment (apps.matches.tests.MatchAcceptance.test_authorization_csrf_price_tampering_mock_toggle_and_private_payment) ... ok
+test_database_rejects_eleventh_active_seat_and_second_active_join (apps.matches.tests.MatchAcceptance.test_database_rejects_eleventh_active_seat_and_second_active_join) ... ok
+test_release_demo_can_seed_open_matches_after_completed_demonstration (apps.matches.tests.MatchAcceptance.test_release_demo_can_seed_open_matches_after_completed_demonstration) ... ok
+test_a60_a61_analytics_filters_occupancy_and_repeat_players (apps.operations.tests.OperationsTest.test_a60_a61_analytics_filters_occupancy_and_repeat_players) ... ok
+test_a62_zero_cross_owner_admin_and_csv (apps.operations.tests.OperationsTest.test_a62_zero_cross_owner_admin_and_csv) ... ok
+test_a63_ledger_and_recovered_value_are_separate (apps.operations.tests.OperationsTest.test_a63_ledger_and_recovered_value_are_separate) ... ok
+test_a64_verified_review_authorization_and_rating_validation (apps.operations.tests.OperationsTest.test_a64_verified_review_authorization_and_rating_validation) ... ok
+test_a65_review_state_reporting_and_averages (apps.operations.tests.OperationsTest.test_a65_review_state_reporting_and_averages) ... ok
+test_a66_notifications_deduplication_privacy_and_preferences (apps.operations.tests.OperationsTest.test_a66_notifications_deduplication_privacy_and_preferences) ... ok
+test_a67_worker_reminders_once_only_for_upcoming_confirmed (apps.operations.tests.OperationsTest.test_a67_worker_reminders_once_only_for_upcoming_confirmed) ... ok
+test_a68_admin_suspension_revokes_sessions_and_keeps_bookings (apps.operations.tests.OperationsTest.test_a68_admin_suspension_revokes_sessions_and_keeps_bookings) ... ok
+test_a69_other_sport_city_reserves_and_open_match_rejects (apps.operations.tests.OperationsTest.test_a69_other_sport_city_reserves_and_open_match_rejects) ... ok
+test_a70_match_and_owner_events_notify_in_transaction (apps.operations.tests.OperationsTest.test_a70_match_and_owner_events_notify_in_transaction) ... ok
+test_a70_team_and_split_invitations_and_application_notice (apps.operations.tests.OperationsTest.test_a70_team_and_split_invitations_and_application_notice) ... ok
+test_release_complaint_budget_is_per_user_and_retries_are_safe (apps.operations.tests.OperationsTest.test_release_complaint_budget_is_per_user_and_retries_are_safe) ... ok
+test_release_csv_escapes_formulas_and_preserves_plain_labels (apps.operations.tests.OperationsTest.test_release_csv_escapes_formulas_and_preserves_plain_labels) ... ok
+test_release_review_author_is_nullable_without_modifying_public_name (apps.operations.tests.OperationsTest.test_release_review_author_is_nullable_without_modifying_public_name) ... ok
+test_release_taxonomy_bootstrap_preserves_data_and_adds_no_demo_accounts (apps.operations.tests.OperationsTest.test_release_taxonomy_bootstrap_preserves_data_and_adds_no_demo_accounts) ... ok
+test_a55_owner_boundary_csrf_and_input_validation (apps.pricing.tests.PricingTests.test_a55_owner_boundary_csrf_and_input_validation) ... ok
+test_a56_precedence_date_boundaries_half_open_windows_and_disabled_rules (apps.pricing.tests.PricingTests.test_a56_precedence_date_boundaries_half_open_windows_and_disabled_rules) ... ok
+test_a57_exclusion_constraint_applies_to_enabled_ties (apps.pricing.tests.PricingTests.test_a57_exclusion_constraint_applies_to_enabled_ties) ... ok
+test_a58_stale_quote_rounding_override_and_snapshots (apps.pricing.tests.PricingTests.test_a58_stale_quote_rounding_override_and_snapshots) ... ok
+test_a50_custom_amounts_and_constraints_reject_bad_allocations (apps.splits.tests.SplitTests.test_a50_custom_amounts_and_constraints_reject_bad_allocations) ... ok
+test_a50_equal_remainder_exact_balance_and_idempotent_creation (apps.splits.tests.SplitTests.test_a50_equal_remainder_exact_balance_and_idempotent_creation) ... ok
+test_a51_invitation_and_payment_visibility_csrf_mock_flag_and_tampering (apps.splits.tests.SplitTests.test_a51_invitation_and_payment_visibility_csrf_mock_flag_and_tampering) ... ok
+test_a52_failure_retry_decline_and_cancel_refund (apps.splits.tests.SplitTests.test_a52_failure_retry_decline_and_cancel_refund) ... ok
+test_a52_pending_and_unaccepted_shares_close_without_refunds (apps.splits.tests.SplitTests.test_a52_pending_and_unaccepted_shares_close_without_refunds) ... ok
+test_release_disabling_simulation_blocks_even_valid_receipt_replay (apps.splits.tests.SplitTests.test_release_disabling_simulation_blocks_even_valid_receipt_replay) ... ok
+test_concurrent_duplicate_registration_has_one_winner (apps.accounts.tests.RegistrationConcurrencyTest.test_concurrent_duplicate_registration_has_one_winner) ... ok
+test_a18_ten_independent_postgresql_same_slot_races (apps.bookings.tests.BookingConcurrencyTests.test_a18_ten_independent_postgresql_same_slot_races) ... A18 trial 01: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 02: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 03: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 04: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 05: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 06: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 07: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 08: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 09: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+A18 trial 10: [201, 409]; one booking and one active claim; distinct PostgreSQL connections
+ok
+test_owner_block_and_reservation_race_no_orphan_records (apps.bookings.tests.BookingConcurrencyTests.test_owner_block_and_reservation_race_no_orphan_records) ... ok
+test_same_player_concurrent_retry_replays_one_booking_across_connections (apps.bookings.tests.BookingConcurrencyTests.test_same_player_concurrent_retry_replays_one_booking_across_connections) ... ok
+test_overlapping_slot_posts_race_and_database_rejects_bypass (apps.facilities.test_sprint_2.ScheduleConcurrencyTests.test_overlapping_slot_posts_race_and_database_rejects_bypass) ... ok
+test_same_key_concurrent_blocks_replay_then_database_rejects_exclusive_claim_bypass (apps.facilities.test_sprint_2.ScheduleConcurrencyTests.test_same_key_concurrent_blocks_replay_then_database_rejects_exclusive_claim_bypass) ... ok
+test_a34_two_players_final_place (apps.matches.tests.MatchRaces.test_a34_two_players_final_place) ... Match race final place: [409, 201]; distinct PostgreSQL connections
+ok
+test_concurrent_payment_retry (apps.matches.tests.MatchRaces.test_concurrent_payment_retry) ... Match race payment retry: [200, 200]; distinct PostgreSQL connections
+ok
+test_distinct_owners_cannot_publish_same_foreign_slot (apps.matches.tests.MatchRaces.test_distinct_owners_cannot_publish_same_foreign_slot) ... Match race distinct owners: [201, 404]; distinct PostgreSQL connections
+ok
+test_final_payment_vs_expiry (apps.matches.tests.MatchRaces.test_final_payment_vs_expiry) ... Match race final payment vs expiry: [200, True]; distinct PostgreSQL connections
+ok
+test_private_vs_match_publication (apps.matches.tests.MatchRaces.test_private_vs_match_publication) ... Match race private vs publication: [409, 201]; distinct PostgreSQL connections
+ok
+test_same_global_event_key_different_actors_cannot_double_apply (apps.matches.tests.MatchRaces.test_same_global_event_key_different_actors_cannot_double_apply) ... Match race same event key different payments: [200, 409]; distinct PostgreSQL connections
+ok
+test_same_player_simultaneous_joins (apps.matches.tests.MatchRaces.test_same_player_simultaneous_joins) ... Match race duplicate join: [201, 200]; distinct PostgreSQL connections
+ok
+test_simultaneous_settlement_replays_confirmed_booking (apps.matches.tests.MatchRaces.test_simultaneous_settlement_replays_confirmed_booking) ... Match race settlement replay: ['8de4cf24-d0df-41f0-b04b-9b2f566cfecf', '8de4cf24-d0df-41f0-b04b-9b2f566cfecf']; distinct PostgreSQL connections
+ok
+test_two_owner_requests_conflicting_publication (apps.matches.tests.MatchRaces.test_two_owner_requests_conflicting_publication) ... Match race duplicate publication: [201, 409]; distinct PostgreSQL connections
+ok
+test_withdrawal_vs_mock_success (apps.matches.tests.MatchRaces.test_withdrawal_vs_mock_success) ... Match race withdrawal vs success: [200, 200]; distinct PostgreSQL connections
+ok
+test_a59_booking_and_base_rate_change_serialize (apps.pricing.tests.PriceRace.test_a59_booking_and_base_rate_change_serialize) ... ok
+Pricing race: PATCH 200, reservation 409; distinct PostgreSQL connections
+test_a53_simultaneous_same_payment_retry_settles_once (apps.splits.tests.SplitConcurrency.test_a53_simultaneous_same_payment_retry_settles_once) ... Split race payment retry: [200, 200]; distinct PostgreSQL connections
+ok
+test_a54_cancellation_and_different_player_settlement_serialize (apps.splits.tests.SplitConcurrency.test_a54_cancellation_and_different_player_settlement_serialize) ... Split race payment vs cancellation: [200, 200]; distinct PostgreSQL connections
+ok
+
+----------------------------------------------------------------------
+Ran 109 tests in 64.261s
+
+OK
+Destroying test database for alias 'default' ('test_oyna')...

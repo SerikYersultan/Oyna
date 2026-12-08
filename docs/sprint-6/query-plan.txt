@@ -1,0 +1,7 @@
+Before the transaction-local optimization
+Owner 38-day demonstration query: plan 7.05 ms, execution 141.22 ms, 2223 shared buffer hits.
+Platform 38-day demonstration query: plan 3.08 ms, execution 1495.16 ms, 2144 shared buffer hits.
+
+After the transaction-local optimization
+Owner 38-day demonstration query: plan 6.00 ms, execution 6.95 ms, 2156 shared buffer hits.
+Platform 38-day demonstration query: plan 3.00 ms, execution 5.87 ms, 2144 shared buffer hits.

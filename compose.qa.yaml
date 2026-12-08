@@ -1,0 +1,9 @@
+# Use with a separate project name. Browser tests create accounts in this temporary PostgreSQL instance.
+services:
+  db:
+    volumes: !reset []
+    tmpfs:
+      - /var/lib/postgresql/data
+  frontend:
+    ports: !override
+      - "127.0.0.1:${OYNA_QA_PORT:-8081}:8080"

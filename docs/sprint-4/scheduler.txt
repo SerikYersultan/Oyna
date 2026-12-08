@@ -1,0 +1,4 @@
+19 objects imported automatically (use -v 2 for details).
+
+Initial observation: OPEN with one paid place and an active hold.
+Worker observed after 21.0s: EXPIRED, released claim, zero active places, one mock refund.

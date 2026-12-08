@@ -1,0 +1,11 @@
+33 objects imported automatically (use -v 2 for details).
+
+Facilities / slots / claims: 38 745 9
+scalar shared hit blocks 2242
+scalar indexes bookings_booking_claim_id_key, match_ledger_event_time, matches_mockpayment_pkey, matches_openmatch_claim_id_key, matches_openmatch_pkey, matches_participation_match_id_02f68d87, matches_participation_pkey, split_ledger_event_time, splits_splitgroup_pkey, splits_splitpayment_pkey
+range shared hit blocks 2230
+range indexes bookings_booking_claim_id_key, match_ledger_event_time, matches_mockpayment_pkey, matches_openmatch_claim_id_key, matches_openmatch_pkey, matches_participation_match_id_02f68d87, matches_participation_pkey, split_ledger_event_time, splits_splitgroup_pkey, splits_splitpayment_pkey
+Window length 92
+scalar all ms [20.474, 17.216, 16.966, 17.201, 17.522, 17.199, 17.192, 17.212] median warm ms 17.201
+range all ms [17.079, 17.969, 17.053, 17.204, 17.463, 17.28, 17.217, 17.989] median warm ms 17.28
+Aggregate results match exactly.

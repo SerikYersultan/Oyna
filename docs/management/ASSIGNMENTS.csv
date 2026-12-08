@@ -1,0 +1,53 @@
+﻿Import Issue ID,Summary,Suggested assignee,Sprint label,Planned hours
+10101,"US-01 | Define roles, auth endpoints and permission matrix",Kazybek Abylaikhan (PM).,sprint-1,7h
+10102,US-01 | Design auth screens and role-specific flows,Kylyshbekov Madiyar (UX).,sprint-1,7h
+10103,US-01 | Implement Django accounts and sessions,Serik Ersultan (BE).,sprint-1,8h
+10104,US-01 | Build responsive auth and API client,Nurgali Rinat (FE).,sprint-1,8h
+10105,US-01 | Test account access and validation,Duisenali Temirlan (QA).,sprint-1,7h
+10201,US-02 | Confirm catalog and sample data policy,Kazybek Abylaikhan (PM).,sprint-1,8h
+10202,US-02 | Design catalog and prepare sample records,Kylyshbekov Madiyar (UX).,sprint-1,8h
+10203,"US-02 | Implement catalog schema, seed and API",Serik Ersultan (BE).,sprint-1,6h
+10204,US-02 | Integrate catalog and deployment,Nurgali Rinat (FE).,sprint-1,6h
+10205,US-02 | Verify catalog and vertical slice,Duisenali Temirlan (QA).,sprint-1,7h
+10401,US-04 | Design venue detail and fallback states,Kylyshbekov Madiyar (UX).,sprint-2,
+10402,US-04 | Implement facility detail API,Serik Ersultan (BE).,sprint-2,
+10403,US-04 | Connect detail page to catalog,Nurgali Rinat (FE).,sprint-2,
+10404,US-04 | Test venue visibility and accuracy,Duisenali Temirlan (QA).,sprint-2,
+10301,US-03 | Design filter bar and empty results,Kylyshbekov Madiyar (UX).,sprint-2,
+10302,US-03 | Implement catalog search and filters,Serik Ersultan (BE).,sprint-2,
+10303,US-03 | Connect filters to API,Nurgali Rinat (FE).,sprint-2,
+10304,US-03 | Test filter combinations,Duisenali Temirlan (QA).,sprint-2,
+10901,US-09 | Confirm verification and owner policy,Kazybek Abylaikhan (PM).,sprint-2,
+10902,US-09 | Design owner and admin screens,Kylyshbekov Madiyar (UX).,sprint-2,
+10903,US-09 | Implement owner/admin APIs,Serik Ersultan (BE).,sprint-2,
+10904,US-09 | Integrate owner calendar and admin approvals,Nurgali Rinat (FE).,sprint-2,
+10905,US-09 | Verify owner permissions and schedule updates,Duisenali Temirlan (QA).,sprint-2,
+10501,US-05 | Design availability calendar,Kylyshbekov Madiyar (UX).,sprint-2,
+10502,US-05 | Implement read-only availability endpoint,Serik Ersultan (BE).,sprint-2,
+10503,US-05 | Render availability and time zones,Nurgali Rinat (FE).,sprint-2,
+10504,US-05 | Test availability transitions,Duisenali Temirlan (QA).,sprint-2,
+10601,US-06 | Design checkout and cancellation,Kylyshbekov Madiyar (UX).,sprint-3,
+10602,US-06 | Implement reservation and cancellation services,Serik Ersultan (BE).,sprint-3,
+10603,US-06 | Connect checkout and cancellation,Nurgali Rinat (FE).,sprint-3,
+10604,US-06 | Test private booking lifecycle,Duisenali Temirlan (QA).,sprint-3,
+10701,US-07 | Implement PostgreSQL exclusion constraint,Serik Ersultan (BE).,sprint-3,
+10702,US-07 | Handle conflict and retry states,Nurgali Rinat (FE).,sprint-3,
+10703,US-07 | Run ten PostgreSQL concurrency trials,Duisenali Temirlan (QA).,sprint-3,
+10801,US-08 | Design booking history and status states,Kylyshbekov Madiyar (UX).,sprint-3,
+10802,US-08 | Implement private booking queries,Serik Ersultan (BE).,sprint-3,
+10803,US-08 | Integrate My Bookings,Nurgali Rinat (FE).,sprint-3,
+10804,US-08 | Test booking history isolation,Duisenali Temirlan (QA).,sprint-3,
+11001,US-10 | Design publish-match form,Kylyshbekov Madiyar (UX).,sprint-4,
+11002,US-10 | Implement open match publication and hold,Serik Ersultan (BE).,sprint-4,
+11003,US-10 | Integrate owner publish and public match listing,Nurgali Rinat (FE).,sprint-4,
+11004,US-10 | Test publication and competing claim,Duisenali Temirlan (QA).,sprint-4,
+11101,US-11 | Design match details and join/leave flows,Kylyshbekov Madiyar (UX).,sprint-4,
+11102,US-11 | Implement unique participation and capacity,Serik Ersultan (BE).,sprint-4,
+11103,US-11 | Integrate match participation,Nurgali Rinat (FE).,sprint-4,
+11104,US-11 | Test join and leave boundaries,Duisenali Temirlan (QA).,sprint-4,
+11201,US-12 | Confirm settlement and expiry rules,Kazybek Abylaikhan (PM).,sprint-4,
+11202,US-12 | Implement mock payment and settlement,Serik Ersultan (BE).,sprint-4,
+11203,US-12 | Integrate mock checkout and match states,Nurgali Rinat (FE).,sprint-4,
+11204,US-12 | Test settlement and expiry,Duisenali Temirlan (QA).,sprint-4,
+11205,US-12 | Collect MVP acceptance and usability evidence,Duisenali Temirlan (QA).,sprint-4,
+11206,US-12 | Collect operator feedback and review MVP,Kazybek Abylaikhan (PM).,sprint-4,

@@ -1,0 +1,1 @@
+These venue and hero illustrations were created for the Oyna demonstration. They depict fictional sports courts and do not represent a real venue or its amenities. The WebP versions are reduced-size derivatives of the local PNG illustrations. The original PNG paths remain available for stored facility records.
